@@ -25,9 +25,14 @@ open class NativeBaseConventionPlugin : Plugin<Project> {
                 externalNativeBuild {
                     cmake {
                         arguments(
-                            "-DANDROID_STL=c++_shared",
-                            "-DVERSION_NAME=${Versions.baseVersionName}",
-                            "-DPREBUILT_DIR=${prebuiltDir.absolutePath}"
+                            *(
+                                listOfNotNull(
+                                    "-DANDROID_STL=c++_shared",
+                                    "-DVERSION_NAME=${Versions.baseVersionName}",
+                                    "-DPREBUILT_DIR=${prebuiltDir.absolutePath}",
+                                    target.ecmCmakeDir?.let { "-DECM_DIR=$it" },
+                                ) + target.gettextCmakeHints()
+                            ).toTypedArray()
                         )
                     }
                 }

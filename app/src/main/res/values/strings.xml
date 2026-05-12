@@ -52,6 +52,16 @@
     <string name="no_more_input_methods">No more input methods to switch</string>
     <string name="add_more_input_methods">Would you like to add more input methods?</string>
     <string name="about">About</string>
+    <string name="about_section_project">Project</string>
+    <string name="about_upstream_fcitx5_android">Fcitx5 for Android (upstream)</string>
+    <string name="about_upstream_fcitx5_android_summary">Based on the fcitx5 input method framework for Android. Tap to open the upstream source repository (LGPL-2.1-or-later).</string>
+    <string name="about_fork_notice_title">Forks and modified builds</string>
+    <string name="about_fork_notice_summary">This app builds on Fcitx5 for Android. Independent forks are not affiliated with, endorsed by, or maintained by upstream unless they say otherwise. The names “Fcitx” and “Fcitx5” are used here only for attribution.</string>
+    <string name="about_section_dictionary_data">Third-party dictionary data</string>
+    <string name="about_ccdict_title">CC-CEDICT (offline gloss)</string>
+    <string name="about_ccdict_summary">Candidate gloss uses data derived from CC-CEDICT-style dictionary content. That material is commonly licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Tap for the license deed. Confirm the exact terms for the snapshot shipped in your build.</string>
+    <string name="about_ccdict_project_link_title">CC-CEDICT project</string>
+    <string name="about_ccdict_project_link_summary">Information about the CC-CEDICT dictionary (MDBG).</string>
     <string name="faq">FAQ</string>
     <string name="current_version">Current version</string>
     <string name="real_time_logs">Real-time logs</string>
@@ -203,6 +213,9 @@
     <string name="space_behavior_activate">Toggle input method activate state</string>
     <string name="space_behavior_picker">Show input method picker dialog</string>
     <string name="show_lang_switch_key">Show language switch key</string>
+    <string name="show_candidate_ce_gloss">Show English gloss under Pinyin candidates (offline dictionary)</string>
+    <string name="close_gloss_popup">Close glossary</string>
+    <string name="candidate_more_actions">Candidate actions…</string>
     <string name="horizontal_candidate_style">Horizontal candidate style</string>
     <string name="horizontal_candidate_never_fill">Never fill width</string>
     <string name="horizontal_candidate_auto_fill">Fill width on demand</string>

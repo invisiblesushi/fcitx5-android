@@ -547,7 +547,8 @@ class KawaiiBarComponent : UniqueViewComponent<KawaiiBarComponent, FrameLayout>(
     }
 
     companion object {
-        const val HEIGHT = 40
+        /** Toolbar + two-line candidate row (Hanzi + optional English gloss). */
+        const val HEIGHT = 64
     }
 
     fun onKeyboardLayoutSwitched(isNumber: Boolean) {

@@ -11,6 +11,7 @@ import android.util.LruCache
 import android.view.ViewGroup
 import androidx.recyclerview.widget.GridLayoutManager
 import org.fcitx.fcitx5.android.data.theme.Theme
+import org.fcitx.fcitx5.android.input.bar.KawaiiBarComponent
 import org.fcitx.fcitx5.android.input.candidates.CandidateViewHolder
 import splitties.dimensions.dp
 import splitties.views.dsl.core.matchParent
@@ -40,7 +41,10 @@ abstract class GridPagingCandidateViewAdapter(theme: Theme) : PagingCandidateVie
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CandidateViewHolder {
         return super.onCreateViewHolder(parent, viewType).apply {
             itemView.apply {
-                layoutParams = GridLayoutManager.LayoutParams(matchParent, dp(40))
+                layoutParams = GridLayoutManager.LayoutParams(
+                    matchParent,
+                    dp(KawaiiBarComponent.HEIGHT),
+                )
             }
         }
     }

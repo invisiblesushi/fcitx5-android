@@ -10,6 +10,7 @@ import org.gradle.api.Project
 import org.gradle.api.Task
 import org.gradle.kotlin.dsl.the
 import java.io.File
+import java.util.Properties
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 
@@ -58,6 +59,58 @@ val Project.buildTimestamp
 
 val Project.buildAbiOverride: String?
     get() = epn("BUILD_ABI", "buildABI")
+
+/**
+ * Directory containing ECMConfig.cmake for `-DECM_DIR` (optional).
+ * Precedence: [ECM_DIR] / Gradle `ecmDir` / `ecm.dir` in local.properties, then an optional
+ * checked-in tree at `lib/fcitx5/vendor/ecm/share/ECM/cmake` if `ECMConfig.cmake` is present.
+ */
+val Project.ecmCmakeDir: String?
+    get() {
+        rootProject.epn("ECM_DIR", "ecmDir")?.let { return it }
+        rootProject.localProperty("ecm.dir")?.let { return it }
+        val bundled = rootProject.projectDir.resolve("lib/fcitx5/vendor/ecm/share/ECM/cmake")
+        return if (bundled.resolve("ECMConfig.cmake").isFile) {
+            bundled.absolutePath.replace('\\', '/')
+        } else {
+            null
+        }
+    }
+
+/**
+ * CMake hints for Windows `find_package(Gettext)`.
+ *
+ * [CMAKE_PROGRAM_PATH] must include `lib/fcitx5/vendor/gettext/bin` even before it exists at Gradle
+ * configuration time: `:lib:fcitx5:prepareBundledGettext` runs before `configureCMake` and populates it.
+ * Optional MSYS2 / `gettext.bin` dirs are appended when already present.
+ */
+fun Project.gettextCmakeHints(): List<String> {
+    if (!System.getProperty("os.name").lowercase().contains("windows")) {
+        return emptyList()
+    }
+    val sep = ";"
+    val parts = LinkedHashSet<String>()
+    parts.add(rootProject.projectDir.resolve("lib/fcitx5/vendor/gettext/bin").absolutePath.replace('\\', '/'))
+    rootProject.localProperty("gettext.bin")?.trim()?.let { parts.add(File(it).absolutePath.replace('\\', '/')) }
+    for (d in listOf(
+            File("C:/msys64/ucrt64/bin"),
+            File("C:/msys64/mingw64/bin"),
+            File("D:/msys64/ucrt64/bin"),
+        )) {
+        if (d.resolve("msgfmt.exe").isFile) {
+            parts.add(d.absolutePath.replace('\\', '/'))
+        }
+    }
+    return listOf("-DCMAKE_PROGRAM_PATH=${parts.joinToString(sep)}")
+}
+
+fun Project.localProperty(name: String): String? {
+    val f = rootProject.file("local.properties")
+    if (!f.isFile) return null
+    return runCatching {
+        Properties().apply { f.inputStream().use { load(it) } }.getProperty(name)?.trim()
+    }.getOrNull()?.takeIf { it.isNotEmpty() }
+}
 
 val Project.signKeyBase64: String?
     get() = epn("SIGN_KEY_BASE64", "signKeyBase64")

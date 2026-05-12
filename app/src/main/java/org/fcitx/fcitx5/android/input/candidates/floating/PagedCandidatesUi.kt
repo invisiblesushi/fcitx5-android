@@ -31,7 +31,8 @@ class PagedCandidatesUi(
     private val onCandidateClick: (Int) -> Unit,
     private val onCandidateAction: (Int, String, View) -> Unit,
     private val onPrevPage: () -> Unit,
-    private val onNextPage: () -> Unit
+    private val onNextPage: () -> Unit,
+    private val onCandidateViewRecycled: (View) -> Unit = {},
 ) : Ui {
 
     private var data = FcitxEvent.PagedCandidateEvent.Data.Empty
@@ -103,6 +104,8 @@ class PagedCandidatesUi(
         override fun onViewRecycled(holder: UiHolder) {
             if (holder is UiHolder.Candidate) {
                 holder.ui.root.setOnClickListener(null)
+                holder.ui.root.setOnLongClickListener(null)
+                onCandidateViewRecycled(holder.ui.root)
             }
             super.onViewRecycled(holder)
         }

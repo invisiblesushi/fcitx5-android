@@ -1,0 +1,60 @@
+/*
+ * SPDX-License-Identifier: LGPL-2.1-or-later
+ * SPDX-FileCopyrightText: Copyright 2026 Fcitx5 for Android Contributors
+ */
+package org.fcitx.fcitx5.android.input.candidates.horizontal
+
+import android.graphics.Canvas
+import android.graphics.Rect
+import android.graphics.drawable.Drawable
+import android.view.View
+import androidx.recyclerview.widget.RecyclerView
+import splitties.dimensions.dp
+
+/**
+ * Vertical dividers between horizontally laid-out candidate cells (LinearLayoutManager).
+ */
+class HorizontalCandidateDividerDecoration(
+    private val drawable: Drawable,
+) : RecyclerView.ItemDecoration() {
+    override fun getItemOffsets(
+        outRect: Rect,
+        view: View,
+        parent: RecyclerView,
+        state: RecyclerView.State,
+    ) {
+        when (parent.layoutDirection) {
+            View.LAYOUT_DIRECTION_LTR -> outRect.right = drawable.intrinsicWidth
+            View.LAYOUT_DIRECTION_RTL -> outRect.left = drawable.intrinsicWidth
+            else -> outRect.set(0, 0, 0, 0)
+        }
+    }
+
+    override fun onDraw(c: Canvas, parent: RecyclerView, state: RecyclerView.State) {
+        for (i in 0 until parent.childCount) {
+            val child = parent.getChildAt(i) ?: continue
+            val lp = child.layoutParams as RecyclerView.LayoutParams
+            val left: Int
+            val right: Int
+            when (parent.layoutDirection) {
+                View.LAYOUT_DIRECTION_LTR -> {
+                    left = child.right + lp.rightMargin
+                    right = left + drawable.intrinsicWidth
+                }
+                View.LAYOUT_DIRECTION_RTL -> {
+                    right = child.left + lp.leftMargin
+                    left = right - drawable.intrinsicWidth
+                }
+                else -> {
+                    left = child.left
+                    right = left + drawable.intrinsicWidth
+                }
+            }
+            val top = child.top - lp.topMargin
+            val bottom = child.bottom + lp.bottomMargin
+            val vInset = parent.dp(8)
+            drawable.setBounds(left, top + vInset, right, bottom - vInset)
+            drawable.draw(c)
+        }
+    }
+}

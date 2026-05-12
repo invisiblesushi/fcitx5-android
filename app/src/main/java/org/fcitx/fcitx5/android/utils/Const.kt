@@ -13,4 +13,7 @@ object Const {
     const val licenseUrl = "https://www.gnu.org/licenses/old-licenses/lgpl-2.1"
     const val privacyPolicyUrl = "https://fcitx5-android.github.io/privacy/"
     const val faqUrl = "https://fcitx5-android.github.io/faq/"
+    /** CC-CEDICT dictionary data is commonly distributed under CC BY-SA 4.0; verify against your dictionary snapshot’s LICENSE. */
+    const val ccBySa40DeedUrl = "https://creativecommons.org/licenses/by-sa/4.0/"
+    const val mdbgCcCedictUrl = "https://www.mdbg.net/chinese/cc-cedict"
 }

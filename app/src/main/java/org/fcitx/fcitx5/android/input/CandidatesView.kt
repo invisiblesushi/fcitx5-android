@@ -22,6 +22,7 @@ import org.fcitx.fcitx5.android.daemon.launchOnReady
 import org.fcitx.fcitx5.android.data.prefs.AppPrefs
 import org.fcitx.fcitx5.android.data.theme.Theme
 import org.fcitx.fcitx5.android.input.candidates.floating.PagedCandidatesUi
+import org.fcitx.fcitx5.android.input.keyboard.CustomGestureView
 import org.fcitx.fcitx5.android.input.preedit.PreeditUi
 import splitties.dimensions.dp
 import splitties.views.dsl.constraintlayout.below
@@ -100,9 +101,12 @@ class CandidatesView(
     private val candidatesUi = PagedCandidatesUi(
         ctx, theme, setupTextView,
         onCandidateClick = { index -> fcitx.launchOnReady { it.select(index) } },
-        onCandidateAction = { index, text, view -> showCandidateActionMenu(index, text, view) },
+        onCandidateAction = { index, text, view ->
+            showCandidateLongPressUi(index, text, view, view as CustomGestureView)
+        },
         onPrevPage = { fcitx.launchOnReady { it.offsetCandidatePage(-1) } },
-        onNextPage = { fcitx.launchOnReady { it.offsetCandidatePage(1) } }
+        onNextPage = { fcitx.launchOnReady { it.offsetCandidatePage(1) } },
+        onCandidateViewRecycled = { notifyCandidateGlossAnchorRecycled(it) },
     )
 
     override fun onStartHandleFcitxEvent() {
@@ -111,6 +115,11 @@ class CandidatesView(
     }
 
     override fun handleFcitxEvent(it: FcitxEvent<*>) {
+        when (it) {
+            is FcitxEvent.InputPanelEvent,
+            is FcitxEvent.PagedCandidateEvent -> dismissCandidateGlossOnInputChange()
+            else -> {}
+        }
         when (it) {
             is FcitxEvent.InputPanelEvent -> {
                 inputPanel = it.data

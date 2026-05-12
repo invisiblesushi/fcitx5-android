@@ -88,9 +88,26 @@ open class CustomGestureView(ctx: Context) : FrameLayout(ctx) {
     var onRepeatListener: ((View) -> Unit)? = null
     var onGestureListener: OnGestureListener? = null
 
+    /**
+     * After [performLongClick] ran ([longPressTriggered]), invoked on [MotionEvent.ACTION_UP] so
+     * callers can dismiss press-and-hold UI (e.g. gloss hover popup).
+     */
+    var onLongPressReleaseListener: (() -> Unit)? = null
+
+    /**
+     * After long press, if the finger moves upward enough before release, invoked once (e.g. pin
+     * a scrollable glossary popup). Only evaluated while the long-press finger is still down.
+     */
+    var onLongPressSwipeUpListener: (() -> Unit)? = null
+
     var soundEffect: InputFeedbacks.SoundEffect = InputFeedbacks.SoundEffect.Standard
 
     private val touchSlop: Float = ViewConfiguration.get(ctx).scaledTouchSlop.toFloat()
+
+    private var touchDownY = 0f
+
+    @Volatile
+    private var longPressSwipeUpFired = false
 
     init {
         // disable system sound effect and haptic feedback
@@ -119,6 +136,7 @@ open class CustomGestureView(ctx: Context) : FrameLayout(ctx) {
             longPressJob?.cancel()
             longPressJob = null
         }
+        longPressSwipeUpFired = false
         if (repeatEnabled) {
             repeatStarted = false
             repeatJob?.cancel()
@@ -144,6 +162,7 @@ open class CustomGestureView(ctx: Context) : FrameLayout(ctx) {
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 if (!isEnabled) return false
+                touchDownY = y
                 drawableHotspotChanged(x, y)
                 isPressed = true
                 InputFeedbacks.hapticFeedback(this)
@@ -179,6 +198,7 @@ open class CustomGestureView(ctx: Context) : FrameLayout(ctx) {
                 }
             }
             MotionEvent.ACTION_UP -> {
+                val hadLongPress = longPressTriggered
                 isPressed = false
                 InputFeedbacks.hapticFeedback(this, longPress = true, keyUp = true)
                 dispatchGestureEvent(GestureType.Up, event.x, event.y)
@@ -188,6 +208,9 @@ open class CustomGestureView(ctx: Context) : FrameLayout(ctx) {
                         swipeRepeatTriggered ||
                         gestureConsumed)
                 resetState()
+                if (hadLongPress) {
+                    onLongPressReleaseListener?.invoke()
+                }
                 if (shouldPerformClick) {
                     if (doubleTapEnabled) {
                         val now = System.currentTimeMillis()
@@ -208,6 +231,16 @@ open class CustomGestureView(ctx: Context) : FrameLayout(ctx) {
             MotionEvent.ACTION_MOVE -> {
                 if (!isEnabled) return false
                 drawableHotspotChanged(x, y)
+                if (longPressTriggered &&
+                    onLongPressSwipeUpListener != null &&
+                    !longPressSwipeUpFired
+                ) {
+                    val upPx = touchDownY - y
+                    if (upPx > swipeThresholdY * 2f) {
+                        longPressSwipeUpFired = true
+                        onLongPressSwipeUpListener?.invoke()
+                    }
+                }
                 if (!touchMovedOutside && !pointInView(x, y)) {
                     touchMovedOutside = true
                     if (longPressEnabled) {

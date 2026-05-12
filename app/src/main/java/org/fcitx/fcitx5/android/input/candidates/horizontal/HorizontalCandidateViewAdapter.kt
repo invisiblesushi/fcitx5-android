@@ -9,7 +9,6 @@ import android.annotation.SuppressLint
 import android.view.ViewGroup
 import androidx.annotation.CallSuper
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.flexbox.FlexboxLayoutManager
 import org.fcitx.fcitx5.android.data.theme.Theme
 import org.fcitx.fcitx5.android.input.candidates.CandidateItemUi
 import org.fcitx.fcitx5.android.input.candidates.CandidateViewHolder
@@ -28,12 +27,23 @@ open class HorizontalCandidateViewAdapter(val theme: Theme) :
     var candidates: Array<String> = arrayOf()
         private set
 
+    var glosses: Array<String?> = arrayOf()
+        private set
+
     var total = -1
         private set
 
     @SuppressLint("NotifyDataSetChanged")
-    fun updateCandidates(data: Array<String>, total: Int) {
+    fun updateCandidates(
+        data: Array<String>,
+        total: Int,
+        glosses: Array<String?> = Array(data.size) { null },
+    ) {
+        require(glosses.size == data.size) {
+            "glosses.size (${glosses.size}) must match candidates.size (${data.size})"
+        }
         this.candidates = data
+        this.glosses = glosses
         this.total = total
         notifyDataSetChanged()
     }
@@ -44,11 +54,11 @@ open class HorizontalCandidateViewAdapter(val theme: Theme) :
 
     @CallSuper
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CandidateViewHolder {
-        val ui = CandidateItemUi(parent.context, theme)
+        val ui = CandidateItemUi(parent.context, theme, fixedFontSize = true)
         ui.root.apply {
             minimumWidth = dp(40)
             setPaddingDp(10, 0, 10, 0)
-            layoutParams = FlexboxLayoutManager.LayoutParams(wrapContent, matchParent)
+            layoutParams = RecyclerView.LayoutParams(wrapContent, matchParent)
         }
         return CandidateViewHolder(ui)
     }
@@ -56,7 +66,7 @@ open class HorizontalCandidateViewAdapter(val theme: Theme) :
     @CallSuper
     override fun onBindViewHolder(holder: CandidateViewHolder, position: Int) {
         val text = candidates[position]
-        holder.ui.text.text = text
+        holder.ui.setCandidate(text, glosses[position])
         holder.text = text
         holder.idx = position
     }

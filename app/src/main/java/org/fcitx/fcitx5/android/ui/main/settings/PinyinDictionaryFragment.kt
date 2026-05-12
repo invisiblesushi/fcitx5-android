@@ -12,6 +12,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.widget.LinearLayout
+import androidx.appcompat.widget.SwitchCompat
+import org.fcitx.fcitx5.android.data.prefs.AppPrefs
+import splitties.dimensions.dp
+import splitties.views.setPaddingDp
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.NotificationCompat
@@ -101,7 +108,19 @@ class PinyinDictionaryFragment : Fragment(), OnItemChangedListener<PinyinDiction
         registerLauncher()
         ui.addOnItemChangedListener(this)
         resetDustman()
-        return ui.root
+        val ctx = inflater.context
+        val glossPref = AppPrefs.getInstance().keyboard.showCandidateCeGloss
+        val glossSwitch = SwitchCompat(ctx).apply {
+            setText(R.string.show_candidate_ce_gloss)
+            setPaddingDp(16, 12, 16, 8)
+            isChecked = glossPref.getValue()
+            setOnCheckedChangeListener { _, checked -> glossPref.setValue(checked) }
+        }
+        return LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(glossSwitch, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            addView(ui.root, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

@@ -331,6 +331,13 @@ class InputView(
 
     override fun handleFcitxEvent(it: FcitxEvent<*>) {
         when (it) {
+            is FcitxEvent.InputPanelEvent,
+            is FcitxEvent.ClientPreeditEvent,
+            is FcitxEvent.CandidateListEvent,
+            is FcitxEvent.IMChangeEvent -> dismissCandidateGlossOnInputChange()
+            else -> {}
+        }
+        when (it) {
             is FcitxEvent.CandidateListEvent -> {
                 broadcaster.onCandidateUpdate(it.data)
             }

@@ -24,6 +24,37 @@ class AboutFragment : PaddingPreferenceFragment() {
             addPreference(R.string.privacy_policy) {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Const.privacyPolicyUrl)))
             }
+            addCategory(R.string.about_section_project) {
+                isIconSpaceReserved = false
+                addPreference(
+                    getString(R.string.about_upstream_fcitx5_android),
+                    getString(R.string.about_upstream_fcitx5_android_summary),
+                    null,
+                ) {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Const.githubRepo)))
+                }
+                addPreference(
+                    getString(R.string.about_fork_notice_title),
+                    getString(R.string.about_fork_notice_summary),
+                )
+            }
+            addCategory(R.string.about_section_dictionary_data) {
+                isIconSpaceReserved = false
+                addPreference(
+                    getString(R.string.about_ccdict_title),
+                    getString(R.string.about_ccdict_summary),
+                    null,
+                ) {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Const.ccBySa40DeedUrl)))
+                }
+                addPreference(
+                    getString(R.string.about_ccdict_project_link_title),
+                    getString(R.string.about_ccdict_project_link_summary),
+                    null,
+                ) {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Const.mdbgCcCedictUrl)))
+                }
+            }
             addPreference(
                 R.string.open_source_licenses,
                 R.string.licenses_of_third_party_libraries

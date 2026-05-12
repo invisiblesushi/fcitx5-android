@@ -1,0 +1,322 @@
+﻿To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.4.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :build-logic:convention:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:convention:compileKotlin UP-TO-DATE
+> Task :build-logic:convention:compileJava NO-SOURCE
+> Task :build-logic:convention:pluginDescriptors UP-TO-DATE
+> Task :build-logic:convention:processResources UP-TO-DATE
+> Task :build-logic:convention:classes UP-TO-DATE
+> Task :build-logic:convention:jar UP-TO-DATE
+> Task :lib:fcitx5:preBuild UP-TO-DATE
+> Task :lib:fcitx5:preDebugBuild UP-TO-DATE
+> Task :lib:fcitx5:prepareBundledEcm SKIPPED
+> Task :lib:fcitx5:prepareBundledGettext SKIPPED
+> Task :lib:fcitx5:configureCMakeDebug[arm64-v8a]
+> Task :lib:fcitx5:buildCMakeDebug[arm64-v8a][Fcitx5Config,Fcitx5Core,etc]
+> Task :lib:fcitx5:configureCMakeDebug[armeabi-v7a]
+> Task :lib:fcitx5:buildCMakeDebug[armeabi-v7a][Fcitx5Config,Fcitx5Core,etc]
+> Task :lib:fcitx5:configureCMakeDebug[x86]
+> Task :lib:fcitx5:buildCMakeDebug[x86][Fcitx5Config,Fcitx5Core,etc]
+> Task :lib:fcitx5:configureCMakeDebug[x86_64]
+> Task :lib:fcitx5:buildCMakeDebug[x86_64][Fcitx5Config,Fcitx5Core,etc]
+> Task :lib:fcitx5:mergeDebugJniLibFolders UP-TO-DATE
+> Task :lib:fcitx5:mergeDebugNativeLibs
+> Task :lib:fcitx5:externalNativeBuildDebug
+> Task :lib:fcitx5:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :lib:fcitx5:generateJsonModelDebug
+> Task :lib:fcitx5:installFcitxDevelComponent
+> Task :lib:fcitx5:installFcitxHeaders
+> Task :lib:fcitx5:prefabDebugConfigurePackage
+> Task :lib:fcitx5:prefabDebugPackage
+> Task :lib:fcitx5-chinese-addons:preBuild UP-TO-DATE
+> Task :lib:fcitx5-chinese-addons:preDebugBuild UP-TO-DATE
+> Task :lib:fcitx5-lua:preBuild UP-TO-DATE
+> Task :lib:fcitx5-lua:preDebugBuild UP-TO-DATE
+
+> Task :lib:fcitx5-lua:configureCMakeDebug[arm64-v8a]
+C/C++: pkg_check_modules: PcLua;IMPORTED_TARGET;lua>=5.3
+
+> Task :lib:fcitx5-lua:buildCMakeDebug[arm64-v8a][cmake,luaaddonloader]
+
+> Task :lib:fcitx5-lua:configureCMakeDebug[armeabi-v7a]
+C/C++: pkg_check_modules: PcLua;IMPORTED_TARGET;lua>=5.3
+
+> Task :lib:fcitx5-lua:buildCMakeDebug[armeabi-v7a][cmake,luaaddonloader]
+
+> Task :lib:fcitx5-lua:configureCMakeDebug[x86]
+C/C++: pkg_check_modules: PcLua;IMPORTED_TARGET;lua>=5.3
+
+> Task :lib:fcitx5-lua:buildCMakeDebug[x86][cmake,luaaddonloader]
+
+> Task :lib:fcitx5-lua:configureCMakeDebug[x86_64]
+C/C++: pkg_check_modules: PcLua;IMPORTED_TARGET;lua>=5.3
+
+> Task :lib:fcitx5-lua:buildCMakeDebug[x86_64][cmake,luaaddonloader]
+> Task :lib:fcitx5-lua:externalNativeBuildDebug
+> Task :lib:fcitx5-lua:generateJsonModelDebug
+> Task :lib:fcitx5-lua:installFcitxHeaders
+> Task :lib:fcitx5-lua:prefabDebugConfigurePackage
+> Task :lib:libime:preBuild UP-TO-DATE
+> Task :lib:libime:preDebugBuild UP-TO-DATE
+
+> Task :lib:libime:configureCMakeDebug[arm64-v8a]
+C/C++: pkg_check_modules: ZSTD;REQUIRED;IMPORTED_TARGET;libzstd
+
+> Task :lib:libime:buildCMakeDebug[arm64-v8a][IMECore,IMEPinyin,etc]
+
+> Task :lib:libime:configureCMakeDebug[armeabi-v7a]
+C/C++: pkg_check_modules: ZSTD;REQUIRED;IMPORTED_TARGET;libzstd
+
+> Task :lib:libime:buildCMakeDebug[armeabi-v7a][IMECore,IMEPinyin,etc]
+
+> Task :lib:libime:configureCMakeDebug[x86]
+C/C++: pkg_check_modules: ZSTD;REQUIRED;IMPORTED_TARGET;libzstd
+
+> Task :lib:libime:buildCMakeDebug[x86][IMECore,IMEPinyin,etc]
+
+> Task :lib:libime:configureCMakeDebug[x86_64]
+C/C++: pkg_check_modules: ZSTD;REQUIRED;IMPORTED_TARGET;libzstd
+
+> Task :lib:libime:buildCMakeDebug[x86_64][IMECore,IMEPinyin,etc]
+> Task :lib:libime:externalNativeBuildDebug
+> Task :lib:libime:generateJsonModelDebug
+> Task :lib:libime:installFcitxHeaders
+> Task :lib:libime:prefabDebugConfigurePackage
+
+> Task :lib:fcitx5-chinese-addons:configureCMakeDebug[arm64-v8a]
+C/C++: CMake Deprecation Warning at fcitx5-chinese-addons/CMakeLists.txt:1 (cmake_minimum_required):
+C/C++:   Compatibility with CMake < 3.10 will be removed from a future version of
+C/C++:   CMake.
+C/C++:   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+C/C++:   to tell CMake that the project requires at least <min> but has been updated
+C/C++:   to work with policies introduced by <max> or earlier.
+
+> Task :lib:fcitx5-lua:prefabDebugPackage
+> Task :lib:libime:prefabDebugPackage
+
+> Task :lib:fcitx5-chinese-addons:buildCMakeDebug[arm64-v8a][chttrans,cmake,etc]
+C/C++: ninja: Entering directory `C:\Users\danie\Documents\GitHub\fcitx5-android\lib\fcitx5-chinese-addons\.cxx\Debug\582l5l5c\arm64-v8a'
+C/C++: C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons/tools/scel2org5.cpp:157:38: warning: 'codecvt_utf8_utf16<char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   157 |     return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}
+C/C++:       |                                      ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/codecvt:568:28: note: 'codecvt_utf8_utf16<char16_t>' has been explicitly marked deprecated here
+C/C++:   568 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8_utf16 : public __codecvt_utf8_utf16<_Elem> {
+C/C++:       |                            ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons/tools/scel2org5.cpp:157:17: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   157 |     return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}
+C/C++:       |                 ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: In file included from C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons/tools/scel2org5.cpp:16:
+C/C++: In file included from C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5/build/headers/usr/include/Fcitx5/Utils/fcitx-utils/fdstreambuf.h:12:
+C/C++: In file included from C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5/build/headers/usr/include/Fcitx5/Utils/fcitx-utils/unixfd.h:16:
+C/C++: In file included from C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5/build/headers/usr/include/Fcitx5/Utils/fcitx-utils/log.h:15:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/iostream:43:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/istream:170:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/ostream:188:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/format:194:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__format/container_adaptor.h:20:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__format/range_default_formatter.h:23:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__format/range_formatter.h:23:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__format/format_context.h:30:
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/locale:3257:1: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:  3257 | wstring_convert<_Codecvt, _Elem, _WideAlloc, _ByteAlloc>::to_bytes(const _Elem* __frm, const _Elem* __frm_end) {
+C/C++:       | ^
+C/C++: C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons/tools/scel2org5.cpp:158:10: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>::to_bytes' requested here
+C/C++:   158 |         .to_bytes(value, value + size);
+C/C++:       |          ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: 3 warnings generated.
+
+> Task :lib:fcitx5-chinese-addons:configureCMakeDebug[armeabi-v7a]
+C/C++: CMake Deprecation Warning at fcitx5-chinese-addons/CMakeLists.txt:1 (cmake_minimum_required):
+C/C++:   Compatibility with CMake < 3.10 will be removed from a future version of
+C/C++:   CMake.
+C/C++:   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+C/C++:   to tell CMake that the project requires at least <min> but has been updated
+C/C++:   to work with policies introduced by <max> or earlier.
+
+> Task :lib:fcitx5-chinese-addons:buildCMakeDebug[armeabi-v7a][chttrans,cmake,etc]
+C/C++: ninja: Entering directory `C:\Users\danie\Documents\GitHub\fcitx5-android\lib\fcitx5-chinese-addons\.cxx\Debug\582l5l5c\armeabi-v7a'
+C/C++: C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons/tools/scel2org5.cpp:157:38: warning: 'codecvt_utf8_utf16<char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   157 |     return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}
+C/C++:       |                                      ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/codecvt:568:28: note: 'codecvt_utf8_utf16<char16_t>' has been explicitly marked deprecated here
+C/C++:   568 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8_utf16 : public __codecvt_utf8_utf16<_Elem> {
+C/C++:       |                            ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons/tools/scel2org5.cpp:157:17: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   157 |     return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}
+C/C++:       |                 ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: In file included from C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons/tools/scel2org5.cpp:16:
+C/C++: In file included from C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5/build/headers/usr/include/Fcitx5/Utils/fcitx-utils/fdstreambuf.h:12:
+C/C++: In file included from C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5/build/headers/usr/include/Fcitx5/Utils/fcitx-utils/unixfd.h:16:
+C/C++: In file included from C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5/build/headers/usr/include/Fcitx5/Utils/fcitx-utils/log.h:15:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/iostream:43:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/istream:170:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/ostream:188:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/format:194:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__format/container_adaptor.h:20:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__format/range_default_formatter.h:23:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__format/range_formatter.h:23:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__format/format_context.h:30:
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/locale:3257:1: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:  3257 | wstring_convert<_Codecvt, _Elem, _WideAlloc, _ByteAlloc>::to_bytes(const _Elem* __frm, const _Elem* __frm_end) {
+C/C++:       | ^
+C/C++: C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons/tools/scel2org5.cpp:158:10: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>::to_bytes' requested here
+C/C++:   158 |         .to_bytes(value, value + size);
+C/C++:       |          ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: 3 warnings generated.
+
+> Task :lib:fcitx5-chinese-addons:configureCMakeDebug[x86]
+C/C++: CMake Deprecation Warning at fcitx5-chinese-addons/CMakeLists.txt:1 (cmake_minimum_required):
+C/C++:   Compatibility with CMake < 3.10 will be removed from a future version of
+C/C++:   CMake.
+C/C++:   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+C/C++:   to tell CMake that the project requires at least <min> but has been updated
+C/C++:   to work with policies introduced by <max> or earlier.
+
+> Task :lib:fcitx5-chinese-addons:buildCMakeDebug[x86][chttrans,cmake,etc]
+C/C++: ninja: Entering directory `C:\Users\danie\Documents\GitHub\fcitx5-android\lib\fcitx5-chinese-addons\.cxx\Debug\582l5l5c\x86'
+C/C++: C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons/tools/scel2org5.cpp:157:38: warning: 'codecvt_utf8_utf16<char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   157 |     return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}
+C/C++:       |                                      ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/codecvt:568:28: note: 'codecvt_utf8_utf16<char16_t>' has been explicitly marked deprecated here
+C/C++:   568 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8_utf16 : public __codecvt_utf8_utf16<_Elem> {
+C/C++:       |                            ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons/tools/scel2org5.cpp:157:17: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   157 |     return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}
+C/C++:       |                 ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: In file included from C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons/tools/scel2org5.cpp:16:
+C/C++: In file included from C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5/build/headers/usr/include/Fcitx5/Utils/fcitx-utils/fdstreambuf.h:12:
+C/C++: In file included from C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5/build/headers/usr/include/Fcitx5/Utils/fcitx-utils/unixfd.h:16:
+C/C++: In file included from C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5/build/headers/usr/include/Fcitx5/Utils/fcitx-utils/log.h:15:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/iostream:43:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/istream:170:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/ostream:188:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/format:194:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__format/container_adaptor.h:20:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__format/range_default_formatter.h:23:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__format/range_formatter.h:23:
+C/C++: In file included from C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__format/format_context.h:30:
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/locale:3257:1: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:  3257 | wstring_convert<_Codecvt, _Elem, _WideAlloc, _ByteAlloc>::to_bytes(const _Elem* __frm, const _Elem* __frm_end) {
+C/C++:       | ^
+C/C++: C:/Users/danie/Documents/GitHub/fcitx5-android/lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons/tools/scel2org5.cpp:158:10: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>::to_bytes' requested here
+C/C++:   158 |         .to_bytes(value, value + size);
+C/C++:       |          ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: C:/Users/danie/AppData/Local/Android/Sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: 3 warnings generated.
+
+> Task :lib:fcitx5-chinese-addons:configureCMakeDebug[x86_64]
+C/C++: CMake Deprecation Warning at fcitx5-chinese-addons/CMakeLists.txt:1 (cmake_minimum_required):
+C/C++:   Compatibility with CMake < 3.10 will be removed from a future version of
+C/C++:   CMake.
+C/C++:   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+C/C++:   to tell CMake that the project requires at least <min> but has been updated
+C/C++:   to work with policies introduced by <max> or earlier.
+
+> Task :lib:fcitx5-chinese-addons:buildCMakeDebug[x86_64][chttrans,cmake,etc]
+> Task :lib:fcitx5-lua:mergeDebugJniLibFolders UP-TO-DATE
+> Task :lib:fcitx5-lua:mergeDebugNativeLibs
+> Task :lib:libime:mergeDebugJniLibFolders UP-TO-DATE
+> Task :lib:fcitx5-lua:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :lib:libime:mergeDebugNativeLibs
+> Task :app:installLibraryConfig[fcitx5-chinese-addons] FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/danie/Documents/GitHub/fcitx5-android/build/reports/problems/problems-report.html
+.\gradlew.bat : 
+At C:\Users\danie\AppData\Local\Temp\ps-script-74d6cd79-43ef-4326-990c-1041ac4ba6e4.ps1:81 char:64
++ ... 5-android"; .\gradlew.bat :lib:fcitx5-chinese-addons:externalNativeBu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:installLibraryConfig[fcitx5-chinese-addons]'.
+> Process 'command 'C:\Users\danie\AppData\Local\Android\Sdk\cmake\3.31.6\bin\cmake.exe'' finished with non-zero exit 
+value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.4.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 2m 7s
+58 actionable tasks: 49 executed, 9 up-to-date

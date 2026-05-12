@@ -33,6 +33,7 @@ import org.fcitx.fcitx5.android.input.dependency.inputMethodService
 import org.fcitx.fcitx5.android.input.dependency.inputView
 import org.fcitx.fcitx5.android.input.dependency.theme
 import org.fcitx.fcitx5.android.input.keyboard.CommonKeyActionListener
+import org.fcitx.fcitx5.android.input.keyboard.CustomGestureView
 import org.fcitx.fcitx5.android.input.keyboard.KeyAction
 import org.fcitx.fcitx5.android.input.keyboard.KeyActionListener
 import org.fcitx.fcitx5.android.input.keyboard.KeyboardWindow
@@ -145,12 +146,18 @@ abstract class BaseExpandedCandidateWindow<T : BaseExpandedCandidateWindow<T>> :
             fcitx.launchOnReady { it.select(holder.idx) }
         }
         holder.itemView.setOnLongClickListener {
-            inputView.showCandidateActionMenu(holder.idx, holder.text, holder.ui.root)
+            inputView.showCandidateLongPressUi(
+                holder.idx,
+                holder.text,
+                holder.ui.root,
+                holder.ui.root as CustomGestureView,
+            )
             true
         }
     }
 
     fun recycleCandidateViewHolder(holder: CandidateViewHolder) {
+        inputView.notifyCandidateGlossAnchorRecycled(holder.ui.root)
         holder.itemView.setOnClickListener(null)
         holder.itemView.setOnLongClickListener(null)
     }

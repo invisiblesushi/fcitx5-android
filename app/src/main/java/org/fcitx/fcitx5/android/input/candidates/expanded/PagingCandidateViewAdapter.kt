@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.DiffUtil
 import org.fcitx.fcitx5.android.data.theme.Theme
 import org.fcitx.fcitx5.android.input.candidates.CandidateItemUi
 import org.fcitx.fcitx5.android.input.candidates.CandidateViewHolder
+import org.fcitx.fcitx5.android.input.candidates.gloss.ChineseEnglishGlossLookup
 
 open class PagingCandidateViewAdapter(val theme: Theme) :
     PagingDataAdapter<String, CandidateViewHolder>(diffCallback) {
@@ -41,7 +42,7 @@ open class PagingCandidateViewAdapter(val theme: Theme) :
 
     override fun onBindViewHolder(holder: CandidateViewHolder, position: Int) {
         val text = getItem(position)!!
-        holder.ui.text.text = text
+        holder.ui.setCandidate(text, ChineseEnglishGlossLookup.lookup(text))
         holder.text = text
         holder.idx = position + offset
     }

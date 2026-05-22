@@ -8,13 +8,16 @@ package org.fcitx.fcitx5.android.input.candidates.expanded
 import android.view.ViewGroup
 import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
+import kotlinx.coroutines.CoroutineScope
 import org.fcitx.fcitx5.android.data.theme.Theme
 import org.fcitx.fcitx5.android.input.candidates.CandidateItemUi
 import org.fcitx.fcitx5.android.input.candidates.CandidateViewHolder
-import org.fcitx.fcitx5.android.input.candidates.gloss.ChineseEnglishGlossLookup
+import org.fcitx.fcitx5.android.input.candidates.gloss.CandidateGlossLoader
 
-open class PagingCandidateViewAdapter(val theme: Theme) :
-    PagingDataAdapter<String, CandidateViewHolder>(diffCallback) {
+open class PagingCandidateViewAdapter(
+    val theme: Theme,
+    private val glossScope: CoroutineScope,
+) : PagingDataAdapter<String, CandidateViewHolder>(diffCallback) {
 
     companion object {
         private val diffCallback = object : DiffUtil.ItemCallback<String>() {
@@ -42,8 +45,13 @@ open class PagingCandidateViewAdapter(val theme: Theme) :
 
     override fun onBindViewHolder(holder: CandidateViewHolder, position: Int) {
         val text = getItem(position)!!
-        holder.ui.setCandidate(text, ChineseEnglishGlossLookup.lookup(text))
         holder.text = text
         holder.idx = position + offset
+        CandidateGlossLoader.bindGlossAsync(glossScope, holder, text, position)
+    }
+
+    override fun onViewRecycled(holder: CandidateViewHolder) {
+        CandidateGlossLoader.cancel(holder)
+        super.onViewRecycled(holder)
     }
 }

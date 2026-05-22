@@ -59,6 +59,11 @@ open class KeyDef(
             border: Border = Border.Default,
             margin: Boolean = true,
             viewId: Int = -1,
+            /**
+             * Row on the standard QWERTY letter layout: `0` = Q…P, `1` = row directly below (A…L),
+             * `2` = Z…M. `-1` when this key is not on that layout (ignored for punctuation-alt scope).
+             */
+            val standardQwertyLetterRow: Int = -1,
         ) : Text(displayText, textSize, textStyle, percentWidth, variant, border, margin, viewId)
 
         class Image(

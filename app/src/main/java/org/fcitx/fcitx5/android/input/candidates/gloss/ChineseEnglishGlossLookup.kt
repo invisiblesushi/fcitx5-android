@@ -29,9 +29,9 @@ object ChineseEnglishGlossLookup {
     var currentIme: InputMethodEntry? = null
 
     fun shouldLookup(ime: InputMethodEntry?): Boolean {
-        if (!AppPrefs.getInstance().keyboard.showCandidateCeGloss.getValue()) return false
+        if (!AppPrefs.getInstance().candidates.showCandidateCeGloss.getValue()) return false
         if (ime == null) return false
-        // Gloss dictionary is for the Pinyin family only (see settings toggle on Pinyin dict screen).
+        // Gloss dictionary is for the Pinyin family only (toggle: Settings → Candidates window).
         return ime.uniqueName == "pinyin" || ime.uniqueName == "shuangpin"
     }
 

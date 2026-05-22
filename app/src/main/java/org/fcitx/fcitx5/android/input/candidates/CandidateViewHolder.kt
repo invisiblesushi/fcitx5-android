@@ -6,8 +6,10 @@
 package org.fcitx.fcitx5.android.input.candidates
 
 import androidx.recyclerview.widget.RecyclerView
+import kotlinx.coroutines.Job
 
 class CandidateViewHolder(val ui: CandidateItemUi) : RecyclerView.ViewHolder(ui.root) {
     var idx = -1
     var text = ""
+    var glossJob: Job? = null
 }

@@ -10,9 +10,14 @@ import android.graphics.drawable.shapes.RectShape
 import android.view.View
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.launch
+import org.fcitx.fcitx5.android.input.candidates.gloss.CandidateGlossLoader
+import org.fcitx.fcitx5.android.input.dependency.inputMethodService
 import org.fcitx.fcitx5.android.R
 import org.fcitx.fcitx5.android.core.FcitxEvent
 import org.fcitx.fcitx5.android.core.InputMethodEntry
@@ -40,7 +45,11 @@ class HorizontalCandidateComponent :
     private val fcitx by manager.fcitx()
     private val theme by manager.theme()
     private val inputView by manager.inputView()
+    private val service by manager.inputMethodService()
     private val bar: KawaiiBarComponent by manager.must()
+
+    private var glossLoadJob: Job? = null
+    private var glossLoadGeneration = 0
 
     // Since expanded candidate window is created once the expand button was clicked,
     // we need to replay the last offset
@@ -78,6 +87,7 @@ class HorizontalCandidateComponent :
             }
 
             override fun onViewRecycled(holder: CandidateViewHolder) {
+                CandidateGlossLoader.cancel(holder)
                 inputView.notifyCandidateGlossAnchorRecycled(holder.ui.root)
                 holder.itemView.setOnClickListener(null)
                 holder.itemView.setOnLongClickListener(null)
@@ -122,12 +132,22 @@ class HorizontalCandidateComponent :
     override fun onCandidateUpdate(data: FcitxEvent.CandidateListEvent.Data) {
         val candidates = data.candidates
         val total = data.total
-        val glosses = Array(candidates.size) { i ->
-            ChineseEnglishGlossLookup.lookup(candidates[i])
+        val generation = ++glossLoadGeneration
+        glossLoadJob?.cancel()
+        adapter.updateCandidates(candidates, total)
+        view.post {
+            layoutManager.scrollToPosition(0)
         }
-        adapter.updateCandidates(candidates, total, glosses)
         if (candidates.isEmpty()) {
             refreshExpanded(0)
+            return
+        }
+        glossLoadJob = service.lifecycleScope.launch {
+            val ime = ChineseEnglishGlossLookup.currentIme
+            val glosses = CandidateGlossLoader.glossesForCandidates(candidates, ime)
+            if (generation != glossLoadGeneration) return@launch
+            if (!adapter.candidatesMatch(candidates)) return@launch
+            adapter.updateGlosses(glosses)
         }
     }
 }

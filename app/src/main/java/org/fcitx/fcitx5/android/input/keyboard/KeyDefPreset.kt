@@ -43,13 +43,15 @@ class AlphabetKey(
     val character: String,
     val punctuation: String,
     variant: Variant = Variant.Normal,
-    popup: Array<Popup>? = null
+    popup: Array<Popup>? = null,
+    standardQwertyLetterRow: Int = -1,
 ) : KeyDef(
     Appearance.AltText(
         displayText = character,
         altText = punctuation,
         textSize = 23f,
-        variant = variant
+        variant = variant,
+        standardQwertyLetterRow = standardQwertyLetterRow,
     ),
     setOf(
         Behavior.Press(KeyAction.FcitxKeyAction(character)),
@@ -65,12 +67,14 @@ class AlphabetDigitKey(
     val character: String,
     altText: String,
     val sym: Int,
-    popup: Array<Popup>? = null
+    popup: Array<Popup>? = null,
+    standardQwertyLetterRow: Int = -1,
 ) : KeyDef(
     Appearance.AltText(
         displayText = character,
         altText = altText,
-        textSize = 23f
+        textSize = 23f,
+        standardQwertyLetterRow = standardQwertyLetterRow,
     ),
     setOf(
         Behavior.Press(KeyAction.FcitxKeyAction(character)),

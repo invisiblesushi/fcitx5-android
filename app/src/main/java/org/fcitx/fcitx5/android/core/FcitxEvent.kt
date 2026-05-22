@@ -12,14 +12,10 @@ sealed class FcitxEvent<T>(open val data: T) {
 
     data class CandidateListEvent(override val data: Data) :
         FcitxEvent<CandidateListEvent.Data>(data) {
-
         override val eventType = EventType.Candidate
-
         data class Data(val total: Int = -1, val candidates: Array<String> = emptyArray()) {
-
             override fun toString(): String =
                 "total=$total, candidates=[${candidates.joinToString(limit = 5)}]"
-
             override fun equals(other: Any?): Boolean {
                 if (this === other) return true
                 if (javaClass != other?.javaClass) return false
@@ -31,7 +27,6 @@ sealed class FcitxEvent<T>(open val data: T) {
 
                 return true
             }
-
             override fun hashCode(): Int {
                 var result = total
                 result = 31 * result + candidates.contentHashCode()
@@ -39,7 +34,6 @@ sealed class FcitxEvent<T>(open val data: T) {
             }
         }
     }
-
     data class CommitStringEvent(override val data: Data) :
         FcitxEvent<CommitStringEvent.Data>(data) {
 

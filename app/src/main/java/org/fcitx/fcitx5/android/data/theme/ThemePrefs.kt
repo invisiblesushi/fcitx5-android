@@ -91,16 +91,31 @@ class ThemePrefs(sharedPreferences: SharedPreferences) :
     val clipboardEntryRadius =
         int(R.string.clipboard_entry_radius, "clipboard_entry_radius", 2, 0, 48, "dp")
 
-    enum class PunctuationPosition(override val stringRes: Int) : ManagedPreferenceEnum {
-        None(R.string.punctuation_pos_none),
-        Bottom(R.string.punctuation_pos_bottom),
-        TopRight(R.string.punctuation_pos_top_right);
+    /**
+     * Which keys show digit / punctuation alt labels (swipe still works where defined on keys).
+     */
+    enum class PunctuationAltScope(override val stringRes: Int) : ManagedPreferenceEnum {
+        NumberRowOnly(R.string.punctuation_alt_scope_number_row_only),
+        AllKeys(R.string.punctuation_alt_scope_all_keys);
     }
 
-    val punctuationPosition = enumList(
-        R.string.punctuation_position,
-        "punctuation_position",
-        PunctuationPosition.Bottom
+    val punctuationAltScope = enumList(
+        R.string.punctuation_alt_label_scope,
+        "punctuation_alt_scope",
+        PunctuationAltScope.NumberRowOnly
+    )
+
+    /** Where alt punctuation labels appear when they are shown. */
+    enum class PunctuationAltPlacement(override val stringRes: Int) : ManagedPreferenceEnum {
+        Bottom(R.string.punctuation_pos_bottom),
+        TopRight(R.string.punctuation_pos_top_right),
+        None(R.string.punctuation_pos_none);
+    }
+
+    val punctuationAltPlacement = enumList(
+        R.string.punctuation_alt_label_placement,
+        "punctuation_alt_placement",
+        PunctuationAltPlacement.Bottom
     )
 
     enum class NavbarBackground(override val stringRes: Int) : ManagedPreferenceEnum {
@@ -161,4 +176,47 @@ class ThemePrefs(sharedPreferences: SharedPreferences) :
         lightModeTheme.key,
         darkModeTheme.key
     )
+
+    init {
+        migrateLegacyPunctuationPreference()
+    }
+
+    /**
+     * Older builds used a single [punctuation_position] under keyboard prefs; split into scope + placement.
+     */
+    private fun migrateLegacyPunctuationPreference() {
+        val legacyKey = "punctuation_position"
+        if (sharedPreferences.contains(punctuationAltScope.key) ||
+            sharedPreferences.contains(punctuationAltPlacement.key)
+        ) {
+            return
+        }
+        val raw = sharedPreferences.getString(legacyKey, null) ?: return
+        val scope: PunctuationAltScope
+        val placement: PunctuationAltPlacement
+        when (raw) {
+            "None" -> {
+                scope = PunctuationAltScope.NumberRowOnly
+                placement = PunctuationAltPlacement.None
+            }
+            "NumberRowOnly" -> {
+                scope = PunctuationAltScope.NumberRowOnly
+                placement = PunctuationAltPlacement.Bottom
+            }
+            "Bottom" -> {
+                scope = PunctuationAltScope.AllKeys
+                placement = PunctuationAltPlacement.Bottom
+            }
+            "TopRight" -> {
+                scope = PunctuationAltScope.AllKeys
+                placement = PunctuationAltPlacement.TopRight
+            }
+            else -> return
+        }
+        sharedPreferences.edit {
+            putString(punctuationAltScope.key, scope.name)
+            putString(punctuationAltPlacement.key, placement.name)
+            remove(legacyKey)
+        }
+    }
 }

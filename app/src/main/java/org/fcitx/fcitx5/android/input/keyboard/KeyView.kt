@@ -23,11 +23,12 @@ import androidx.annotation.ColorInt
 import androidx.annotation.DrawableRes
 import androidx.annotation.FloatRange
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.view.allViews
 import androidx.core.view.updateLayoutParams
 import org.fcitx.fcitx5.android.R
 import org.fcitx.fcitx5.android.data.theme.Theme
 import org.fcitx.fcitx5.android.data.theme.ThemeManager
-import org.fcitx.fcitx5.android.data.theme.ThemePrefs.PunctuationPosition
+import org.fcitx.fcitx5.android.data.theme.ThemePrefs
 import org.fcitx.fcitx5.android.input.AutoScaleTextView
 import org.fcitx.fcitx5.android.input.keyboard.KeyDef.Appearance.Border
 import org.fcitx.fcitx5.android.input.keyboard.KeyDef.Appearance.Variant
@@ -304,6 +305,18 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
         applyLayout(resources.configuration.orientation)
     }
 
+    private fun placement() = ThemeManager.prefs.punctuationAltPlacement.getValue()
+    private fun scope() = ThemeManager.prefs.punctuationAltScope.getValue()
+
+    /**
+     * Theme "Number row only": show small **digit** hints on the top QWERTY…P row only;
+     * hide hint labels on lower letter rows (punctuation alts there).
+     */
+    private fun isTopQwertyRowDigitHintsOnlyScope(): Boolean {
+        val at = def as KeyDef.Appearance.AltText
+        return at.standardQwertyLetterRow == 0
+    }
+
     private fun applyTopRightAltTextPosition() {
         mainText.updateLayoutParams<ConstraintLayout.LayoutParams> {
             // reset
@@ -357,21 +370,43 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
     }
 
     private fun applyLayout(orientation: Int) {
-        when (ThemeManager.prefs.punctuationPosition.getValue()) {
-            PunctuationPosition.Bottom -> when (orientation) {
+        if (placement() == ThemePrefs.PunctuationAltPlacement.None) {
+            applyNoAltTextPosition()
+            return
+        }
+        val showAlt = when (scope()) {
+            ThemePrefs.PunctuationAltScope.AllKeys -> true
+            ThemePrefs.PunctuationAltScope.NumberRowOnly -> isTopQwertyRowDigitHintsOnlyScope()
+        }
+        if (!showAlt) {
+            applyNoAltTextPosition()
+            return
+        }
+        when (placement()) {
+            ThemePrefs.PunctuationAltPlacement.TopRight -> applyTopRightAltTextPosition()
+            ThemePrefs.PunctuationAltPlacement.Bottom -> when (orientation) {
                 Configuration.ORIENTATION_LANDSCAPE -> applyTopRightAltTextPosition()
                 else -> applyBottomAltTextPosition()
             }
-            PunctuationPosition.TopRight -> applyTopRightAltTextPosition()
-            PunctuationPosition.None -> applyNoAltTextPosition()
+            ThemePrefs.PunctuationAltPlacement.None -> applyNoAltTextPosition()
         }
     }
 
+    internal fun refreshPunctuationLayout() {
+        applyLayout(resources.configuration.orientation)
+    }
+
     override fun onConfigurationChanged(newConfig: Configuration) {
-        if (ThemeManager.prefs.punctuationPosition.getValue() == PunctuationPosition.TopRight) {
+        if (placement() == ThemePrefs.PunctuationAltPlacement.TopRight) {
             return
         }
         applyLayout(newConfig.orientation)
+    }
+}
+
+fun View.refreshAltTextKeyLayoutsForPunctuationPreference() {
+    allViews.forEach { view ->
+        (view as? AltTextKeyView)?.refreshPunctuationLayout()
     }
 }
 

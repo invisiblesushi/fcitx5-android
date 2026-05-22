@@ -10,13 +10,17 @@ import android.graphics.Rect
 import android.util.LruCache
 import android.view.ViewGroup
 import androidx.recyclerview.widget.GridLayoutManager
+import kotlinx.coroutines.CoroutineScope
 import org.fcitx.fcitx5.android.data.theme.Theme
 import org.fcitx.fcitx5.android.input.bar.KawaiiBarComponent
 import org.fcitx.fcitx5.android.input.candidates.CandidateViewHolder
 import splitties.dimensions.dp
 import splitties.views.dsl.core.matchParent
 
-abstract class GridPagingCandidateViewAdapter(theme: Theme) : PagingCandidateViewAdapter(theme) {
+abstract class GridPagingCandidateViewAdapter(
+    theme: Theme,
+    glossScope: CoroutineScope,
+) : PagingCandidateViewAdapter(theme, glossScope) {
 
     companion object {
         // 20f here is chosen randomly, since we only care about the ratio

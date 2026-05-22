@@ -7,6 +7,7 @@ package org.fcitx.fcitx5.android.input.candidates.expanded.window
 
 import android.content.res.Configuration
 import android.util.DisplayMetrics
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.recyclerview.widget.RecyclerView
@@ -30,7 +31,7 @@ class GridExpandedCandidateWindow :
     }
 
     override val adapter by lazy {
-        object : GridPagingCandidateViewAdapter(theme) {
+        object : GridPagingCandidateViewAdapter(theme, service.lifecycleScope) {
             override fun onBindViewHolder(holder: CandidateViewHolder, position: Int) {
                 super.onBindViewHolder(holder, position)
                 bindCandidateUiViewHolder(holder)

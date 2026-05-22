@@ -18,11 +18,13 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import org.fcitx.fcitx5.android.data.prefs.AppPrefs
 import org.fcitx.fcitx5.android.data.prefs.ManagedPreference
+import org.fcitx.fcitx5.android.data.prefs.ManagedPreferenceProvider
 import org.fcitx.fcitx5.android.data.theme.Theme
 import org.fcitx.fcitx5.android.data.theme.ThemeManager
 import org.fcitx.fcitx5.android.data.theme.ThemePrefs.NavbarBackground
 import org.fcitx.fcitx5.android.input.bar.KawaiiBarComponent
 import org.fcitx.fcitx5.android.input.keyboard.TextKeyboard
+import org.fcitx.fcitx5.android.input.keyboard.refreshAltTextKeyLayoutsForPunctuationPreference
 import org.fcitx.fcitx5.android.utils.navbarFrameHeight
 import splitties.dimensions.dp
 import splitties.views.backgroundColor
@@ -81,6 +83,16 @@ class KeyboardPreviewUi(override val ctx: Context, val theme: Theme) : Ui {
         recalculateSize()
     }
 
+    private val themePrefs = ThemeManager.prefs
+
+    private val punctuationLayoutListener = ManagedPreferenceProvider.OnChangeListener { key ->
+        if (key == themePrefs.punctuationAltScope.key || key == themePrefs.punctuationAltPlacement.key) {
+            if (::fakeKeyboardWindow.isInitialized) {
+                fakeKeyboardWindow.refreshAltTextKeyLayoutsForPunctuationPreference()
+            }
+        }
+    }
+
     private val bkg = imageView {
         scaleType = ImageView.ScaleType.CENTER_CROP
     }
@@ -111,6 +123,7 @@ class KeyboardPreviewUi(override val ctx: Context, val theme: Theme) : Ui {
             recalculateSize()
             onSizeMeasured?.invoke(intrinsicWidth, intrinsicHeight)
             navbarBackground.registerOnChangeListener(navbarBkgChangeListener)
+            themePrefs.registerOnChangeListener(punctuationLayoutListener)
         }
 
         override fun onConfigurationChanged(newConfig: Configuration?) {
@@ -119,6 +132,7 @@ class KeyboardPreviewUi(override val ctx: Context, val theme: Theme) : Ui {
 
         override fun onDetachedFromWindow() {
             navbarBackground.unregisterOnChangeListener(navbarBkgChangeListener)
+            themePrefs.unregisterOnChangeListener(punctuationLayoutListener)
             super.onDetachedFromWindow()
         }
     }

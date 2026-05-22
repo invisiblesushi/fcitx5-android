@@ -48,6 +48,21 @@ open class HorizontalCandidateViewAdapter(val theme: Theme) :
         notifyDataSetChanged()
     }
 
+    /** Apply glosses resolved off the main thread; [candidates] must still match the current list. */
+    @SuppressLint("NotifyDataSetChanged")
+    fun updateGlosses(glosses: Array<String?>) {
+        require(glosses.size == candidates.size) {
+            "glosses.size (${glosses.size}) must match candidates.size (${candidates.size})"
+        }
+        this.glosses = glosses
+        if (candidates.isNotEmpty()) {
+            notifyItemRangeChanged(0, candidates.size)
+        }
+    }
+
+    fun candidatesMatch(data: Array<String>): Boolean =
+        candidates.size == data.size && candidates.contentEquals(data)
+
     override fun getItemCount() = candidates.size
 
     override fun getItemId(position: Int) = candidates.getOrNull(position).hashCode().toLong()

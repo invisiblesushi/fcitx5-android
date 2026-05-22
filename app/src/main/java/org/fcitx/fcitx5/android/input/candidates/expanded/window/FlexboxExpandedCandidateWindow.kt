@@ -7,6 +7,7 @@ package org.fcitx.fcitx5.android.input.candidates.expanded.window
 
 import android.util.DisplayMetrics
 import android.view.ViewGroup
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.flexbox.AlignItems
@@ -25,7 +26,7 @@ class FlexboxExpandedCandidateWindow :
     BaseExpandedCandidateWindow<FlexboxExpandedCandidateWindow>() {
 
     override val adapter by lazy {
-        object : PagingCandidateViewAdapter(theme) {
+        object : PagingCandidateViewAdapter(theme, service.lifecycleScope) {
             override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CandidateViewHolder {
                 return super.onCreateViewHolder(parent, viewType).apply {
                     itemView.apply {

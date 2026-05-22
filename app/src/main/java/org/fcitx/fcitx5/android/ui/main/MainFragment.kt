@@ -49,11 +49,6 @@ class MainFragment : PaddingPreferenceFragment() {
                     SettingsRoute.GlobalConfig
                 )
                 addDestinationPreference(
-                    R.string.input_methods,
-                    R.drawable.ic_baseline_language_24,
-                    SettingsRoute.InputMethodList
-                )
-                addDestinationPreference(
                     R.string.addons,
                     R.drawable.ic_baseline_extension_24,
                     SettingsRoute.AddonList
@@ -79,16 +74,6 @@ class MainFragment : PaddingPreferenceFragment() {
                     R.string.clipboard,
                     R.drawable.ic_clipboard,
                     SettingsRoute.Clipboard
-                )
-                addDestinationPreference(
-                    R.string.emoji_and_symbols,
-                    R.drawable.ic_baseline_emoji_symbols_24,
-                    SettingsRoute.Symbol
-                )
-                addDestinationPreference(
-                    R.string.plugins,
-                    R.drawable.ic_baseline_android_24,
-                    SettingsRoute.Plugin
                 )
                 addDestinationPreference(
                     R.string.advanced,

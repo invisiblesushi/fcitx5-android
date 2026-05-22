@@ -1,30 +1,44 @@
+
+
+## Fork
+
+This repository is a **fork** of [fcitx5-android](https://github.com/fcitx5-android),
+
+Upstream remains the authoritative source for the full multi-language IME; this fork **narrows the product**
+to a **Pinyin-focused keyboard** with added feature, (other input methods are hidden from the in-app “add IME” UI where applicable)
+and adds **offline English glossary lines** under candidates in the canidates suggestion window/suggestion bar.
+
+## What this is
+
+**[Your app name]** is an Android input method editor (IME) based on Fcitx5, tuned for **Chinese Pinyin** input.
+It adds **English glosses** under each candidate character(s) in the horizontal suggestion bar, powered by an **offline** dictionary derived from **CC-CEDICT**-style. Making it easier for Chinese learners to choose the right character(s) based on the Englis glossary shown.
+> Glossary text is dictionary data, not a full translator; coverage and wording follow the bundled snapshot.
+
+## License
+
+The application and the portions inherited from **fcitx5-android** / **Fcitx5** are licensed under the
+**GNU Lesser General Public License v2.1 or later** (**LGPL-2.1-or-later**). See the [`LICENSE`](LICENSE) file
+in this repository and [the license text](https://www.gnu.org/licenses/old-licenses/lgpl-2.1) on gnu.org.
+
+**Your modifications** in this fork should normally be distributed under the same terms as the combined work,
+unless you have cleared a different arrangement for 100% original files (get legal advice if unsure).
+
+### Dictionary / glossary data (CC-CEDICT-style)
+
+The offline candidate glossary uses data **derived from CC-CEDICT-style** material. That dataset is commonly
+offered under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**; confirm the exact
+terms for the **snapshot shipped in your build** (see in-app **About → …** dictionary section if you keep it).
+
+This is **separate** from the LGPL that covers the program code.
+
+#### Prebuilt `cedict.sqlite`
+
+The bundled asset `app/src/main/assets/cedict/cedict.sqlite` is **not** built inside this Android repo. It is produced by the [.NET CC-CEDICT glossary frequency sorter](https://github.com/invisiblesushi/CC-CEDICT-Chinese-Dictionary-English-Glossary-Frequency-Sorter) as `data/output/dictionary.db`, then copied locally (see [`app/src/main/assets/cedict/README.md`](app/src/main/assets/cedict/README.md) or `:app:syncPrebuiltCeDict`). That file is gitignored; clone the sorter repo, run the tool with your own CC-CEDICT download, and sync the output before building the APK.
+
+
 # fcitx5-android
 
 [Fcitx5](https://github.com/fcitx/fcitx5) input method framework and engines ported to Android.
-
-## Download
-
-[<img src="https://github.com/rubenpgrady/get-it-on-github/raw/refs/heads/main/get-it-on-github.png" alt="Git it on GitHub" width="207" height="80">](https://github.com/fcitx5-android/fcitx5-android/releases/latest)
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" width="207" height="80">](https://f-droid.org/packages/org.fcitx.fcitx5.android)
-[<img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="207" height="80">](https://play.google.com/store/apps/details?id=org.fcitx.fcitx5.android)
-
-You can also download the **latest CI build** on our Jeninks server: [![build status](https://img.shields.io/jenkins/build.svg?jobUrl=https://jenkins.fcitx-im.org/job/android/job/fcitx5-android/)](https://jenkins.fcitx-im.org/job/android/job/fcitx5-android/)
-
-> [!NOTE]
-> APKs downloaded from GitHub Release/F-Droid/Jenkins have the same signature, which means they're compatible when upgrading, but Google Play's do not.
-> <details>
-> <summary>(click here for detailed signature info)</summary>
-> <ul>
-> <li>Package Name: <code>org.fcitx.fcitx5.android</code></li>
-> <li>Certificate SHA-256 fingerprint:</li>
-> <ul>
-> <li>GitHub Release/Jenkins/F-Droid</li>
-> <code>E4:DB:1E:9E:DF:F1:36:29:D0:7D:E4:BB:F8:16:5F:E9:BD:85:57:AB:55:09:26:72:DA:8E:40:DB:E4:84:EC:D7</code>
-> <li>Google Play</li>
-> <code>06:53:6F:F6:E8:76:C0:14:E1:4B:44:6F:61:FA:2B:80:9E:06:67:39:A1:D1:17:0D:0A:7A:89:88:4C:48:00:33</code>
-> </ul>
-> </ul>
-> </details>
 
 In case you want Fcitx5 on other platforms: [macOS](https://github.com/fcitx-contrib/fcitx5-macos), [iOS](https://github.com/fcitx-contrib/fcitx5-ios), [HarmonyOS](https://github.com/fcitx-contrib/fcitx5-harmony), [ChromeOS](https://github.com/fcitx-contrib/fcitx5-chrome), [Windows](https://github.com/fcitx-contrib/fcitx5-windows); or [try Fcitx5 in the browser](https://fcitx-contrib.github.io/online/index.html)
 

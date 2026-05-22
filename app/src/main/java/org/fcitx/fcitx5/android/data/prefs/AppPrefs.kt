@@ -187,7 +187,7 @@ class AppPrefs(private val sharedPreferences: SharedPreferences) {
                 R.string.keyboard_height,
                 R.string.portrait,
                 "keyboard_height_percent",
-                30,
+                28,
                 R.string.landscape,
                 "keyboard_height_percent_landscape",
                 49,
@@ -244,11 +244,6 @@ class AppPrefs(private val sharedPreferences: SharedPreferences) {
             "horizontal_candidate_style",
             HorizontalCandidateMode.AutoFillWidth
         )
-        val showCandidateCeGloss = switch(
-            R.string.show_candidate_ce_gloss,
-            "show_candidate_ce_gloss",
-            true,
-        )
         val expandedCandidateStyle = enumList(
             R.string.expanded_candidate_style,
             "expanded_candidate_style",
@@ -288,6 +283,12 @@ class AppPrefs(private val sharedPreferences: SharedPreferences) {
             R.string.candidates_orientation,
             "candidates_window_orientation",
             FloatingCandidatesOrientation.Automatic
+        )
+
+        val showCandidateCeGloss = switch(
+            R.string.show_candidate_ce_gloss,
+            "show_candidate_ce_gloss",
+            true,
         )
 
         val windowMinWidth = int(

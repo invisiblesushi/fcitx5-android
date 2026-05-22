@@ -33,6 +33,7 @@ import org.fcitx.fcitx5.android.input.broadcast.ReturnKeyDrawableComponent
 import org.fcitx.fcitx5.android.input.candidates.horizontal.HorizontalCandidateComponent
 import org.fcitx.fcitx5.android.input.keyboard.CommonKeyActionListener
 import org.fcitx.fcitx5.android.input.keyboard.KeyboardWindow
+import org.fcitx.fcitx5.android.input.keyboard.refreshAltTextKeyLayoutsForPunctuationPreference
 import org.fcitx.fcitx5.android.input.picker.emojiPicker
 import org.fcitx.fcitx5.android.input.picker.emoticonPicker
 import org.fcitx.fcitx5.android.input.picker.symbolPicker
@@ -182,6 +183,15 @@ class InputView(
         }
     }
 
+    private val themePrefs = ThemeManager.prefs
+
+    @Keep
+    private val onThemePunctuationListener = ManagedPreferenceProvider.OnChangeListener { key ->
+        if (key == themePrefs.punctuationAltScope.key || key == themePrefs.punctuationAltPlacement.key) {
+            windowManager.view.refreshAltTextKeyLayoutsForPunctuationPreference()
+        }
+    }
+
     val keyboardView: View
 
     init {
@@ -258,6 +268,7 @@ class InputView(
         })
 
         keyboardPrefs.registerOnChangeListener(onKeyboardSizeChangeListener)
+        themePrefs.registerOnChangeListener(onThemePunctuationListener)
     }
 
     private fun updateKeyboardSize() {
@@ -371,6 +382,7 @@ class InputView(
 
     override fun onDetachedFromWindow() {
         keyboardPrefs.unregisterOnChangeListener(onKeyboardSizeChangeListener)
+        themePrefs.unregisterOnChangeListener(onThemePunctuationListener)
         // clear DynamicScope, implies that InputView should not be attached again after detached.
         scope.clear()
         super.onDetachedFromWindow()

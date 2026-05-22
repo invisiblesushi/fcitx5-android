@@ -32,37 +32,37 @@ class TextKeyboard(
 
         val Layout: List<List<KeyDef>> = listOf(
             listOf(
-                AlphabetKey("Q", "1"),
-                AlphabetKey("W", "2"),
-                AlphabetKey("E", "3"),
-                AlphabetKey("R", "4"),
-                AlphabetKey("T", "5"),
-                AlphabetKey("Y", "6"),
-                AlphabetKey("U", "7"),
-                AlphabetKey("I", "8"),
-                AlphabetKey("O", "9"),
-                AlphabetKey("P", "0")
+                AlphabetKey("Q", "1", standardQwertyLetterRow = 0),
+                AlphabetKey("W", "2", standardQwertyLetterRow = 0),
+                AlphabetKey("E", "3", standardQwertyLetterRow = 0),
+                AlphabetKey("R", "4", standardQwertyLetterRow = 0),
+                AlphabetKey("T", "5", standardQwertyLetterRow = 0),
+                AlphabetKey("Y", "6", standardQwertyLetterRow = 0),
+                AlphabetKey("U", "7", standardQwertyLetterRow = 0),
+                AlphabetKey("I", "8", standardQwertyLetterRow = 0),
+                AlphabetKey("O", "9", standardQwertyLetterRow = 0),
+                AlphabetKey("P", "0", standardQwertyLetterRow = 0)
             ),
             listOf(
-                AlphabetKey("A", "@"),
-                AlphabetKey("S", "*"),
-                AlphabetKey("D", "+"),
-                AlphabetKey("F", "-"),
-                AlphabetKey("G", "="),
-                AlphabetKey("H", "/"),
-                AlphabetKey("J", "#"),
-                AlphabetKey("K", "("),
-                AlphabetKey("L", ")")
+                AlphabetKey("A", "@", standardQwertyLetterRow = 1),
+                AlphabetKey("S", "*", standardQwertyLetterRow = 1),
+                AlphabetKey("D", "+", standardQwertyLetterRow = 1),
+                AlphabetKey("F", "-", standardQwertyLetterRow = 1),
+                AlphabetKey("G", "=", standardQwertyLetterRow = 1),
+                AlphabetKey("H", "/", standardQwertyLetterRow = 1),
+                AlphabetKey("J", "#", standardQwertyLetterRow = 1),
+                AlphabetKey("K", "(", standardQwertyLetterRow = 1),
+                AlphabetKey("L", ")", standardQwertyLetterRow = 1)
             ),
             listOf(
                 CapsKey(),
-                AlphabetKey("Z", "'"),
-                AlphabetKey("X", ":"),
-                AlphabetKey("C", "\""),
-                AlphabetKey("V", "?"),
-                AlphabetKey("B", "!"),
-                AlphabetKey("N", "~"),
-                AlphabetKey("M", "\\"),
+                AlphabetKey("Z", "'", standardQwertyLetterRow = 2),
+                AlphabetKey("X", ":", standardQwertyLetterRow = 2),
+                AlphabetKey("C", "\"", standardQwertyLetterRow = 2),
+                AlphabetKey("V", "?", standardQwertyLetterRow = 2),
+                AlphabetKey("B", "!", standardQwertyLetterRow = 2),
+                AlphabetKey("N", "~", standardQwertyLetterRow = 2),
+                AlphabetKey("M", "\\", standardQwertyLetterRow = 2),
                 BackspaceKey()
             ),
             listOf(

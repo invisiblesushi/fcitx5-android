@@ -18,6 +18,11 @@ import org.fcitx.fcitx5.android.utils.navigateWithAnim
 
 class InputMethodListFragment : ProgressFragment(), OnItemChangedListener<InputMethodEntry> {
 
+    /**
+     * IME engines still ship in the build; we only expose Pinyin in the add-IME UI.
+     */
+    private val addInputMethodAllowlist = setOf("pinyin")
+
     private fun updateIMState() {
         if (isInitialized) {
             fcitx.launchOnReady { f ->
@@ -32,7 +37,8 @@ class InputMethodListFragment : ProgressFragment(), OnItemChangedListener<InputM
     private lateinit var ui: BaseDynamicListUi<InputMethodEntry>
 
     override suspend fun initialize(): View {
-        val available = fcitx.runOnReady { availableIme().toSet() }
+        val available =
+            fcitx.runOnReady { availableIme().toSet() }.filter { it.uniqueName in addInputMethodAllowlist }.toSet()
         val initialEnabled = fcitx.runOnReady { enabledIme().toList() }
         ui = requireContext().DynamicListUi(
             mode = BaseDynamicListUi.Mode.ChooseOne {
